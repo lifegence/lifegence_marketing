@@ -15,7 +15,6 @@
 import frappe
 from frappe import _
 from frappe.utils import add_days, cint, get_url, now_datetime
-from frappe.utils.file_manager import get_file_path
 
 from lifegence_marketing.attribution import UTM
 
@@ -36,7 +35,8 @@ def cover_url(path):
 	return path if path.startswith("http") else get_url(path)
 
 
-@frappe.whitelist(allow_guest=True, methods=["GET"])
+# Reviewed: returns only published assets' titles and descriptions, never a file or download URL
+@frappe.whitelist(allow_guest=True, methods=["GET"])  # nosemgrep
 def get_public_assets():
 	rows = frappe.get_all(
 		"Marketing Asset",
@@ -81,18 +81,18 @@ def check_caller():
 
 @frappe.whitelist(methods=["POST"])
 def request_assets(
-	assets,
-	full_name,
-	email,
-	company=None,
-	phone=None,
-	department=None,
-	job_title=None,
-	privacy_consent=0,
-	newsletter_opt_in=0,
-	source=None,
-	landing_page=None,
-	utm=None,
+	assets: list | str,
+	full_name: str,
+	email: str,
+	company: str | None = None,
+	phone: str | None = None,
+	department: str | None = None,
+	job_title: str | None = None,
+	privacy_consent: int | str = 0,
+	newsletter_opt_in: int | str = 0,
+	source: str | None = None,
+	landing_page: str | None = None,
+	utm: dict | str | None = None,
 ):
 	check_caller()
 	assets = frappe.parse_json(assets) if isinstance(assets, str) else (assets or [])
@@ -114,7 +114,15 @@ def request_assets(
 	if not docs:
 		frappe.throw(_("No published asset was chosen"))
 
-	person = {f: (locals()[f] or "").strip()[:140] for f in FIELDS}
+	given = {
+		"full_name": full_name,
+		"company": company,
+		"email": email,
+		"phone": phone,
+		"department": department,
+		"job_title": job_title,
+	}
+	person = {f: (given[f] or "").strip()[:140] for f in FIELDS}
 	touch = {k[4:]: str(utm.get(k) or utm.get(k[4:]) or "")[:140] for k in UTM}
 	touch = {k: v for k, v in touch.items() if v}
 	lead_doctype, lead, new_lead = make_lead(person, docs, touch, landing_page)
@@ -228,8 +236,9 @@ def note(lead, titles):
 	).insert(ignore_permissions=True)
 
 
-@frappe.whitelist(allow_guest=True, methods=["GET"])
-def download(token=None):
+# Reviewed: needs a 32-character random token from a request; counts and serves only that request's asset
+@frappe.whitelist(allow_guest=True, methods=["GET"])  # nosemgrep
+def download(token: str | None = None):
 	token = (token or "").strip()
 	req = (
 		frappe.db.get_value(
@@ -275,9 +284,7 @@ def download(token=None):
 		frappe.local.response["type"] = "redirect"
 		frappe.local.response["location"] = asset.external_url
 		return
-	path = get_file_path(asset.file)
-	with open(path, "rb") as f:
-		content = f.read()
-	frappe.local.response.filename = asset.file.rsplit("/", 1)[-1]
-	frappe.local.response.filecontent = content
+	file = frappe.get_doc("File", {"file_url": asset.file})
+	frappe.local.response.filename = file.file_name
+	frappe.local.response.filecontent = file.get_content(encodings=[])  # bytes, not decoded text
 	frappe.local.response.type = "download"
