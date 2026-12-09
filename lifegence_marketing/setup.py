@@ -134,6 +134,14 @@ def make_role():
 		)
 
 
+def make_intake_role():
+	"""Marketing Intake: for a website's server that records asset requests (no desk access)."""
+	if not frappe.db.exists("Role", "Marketing Intake"):
+		frappe.get_doc({"doctype": "Role", "role_name": "Marketing Intake", "desk_access": 0}).insert(
+			ignore_permissions=True
+		)
+
+
 def make_channels():
 	for name, ctype, online, source, medium in CHANNELS:
 		for dt, value in (("UTM Source", source), ("UTM Medium", medium)):
@@ -161,6 +169,7 @@ def after_install():
 
 def after_migrate():
 	make_role()
+	make_intake_role()
 	make_channels()
 	create_custom_fields(custom_fields(), ignore_validate=True, update=True)
 	from frappe.utils.install import create_desktop_icons_for_app

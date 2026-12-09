@@ -4,7 +4,7 @@
  "module": "Marketing",
  "engine": "InnoDB",
  "creation": "2026-11-26 12:00:00.000000",
- "modified": "2026-11-26 12:00:00.000000",
+ "modified": "2026-12-09 12:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "field_order": [
@@ -20,7 +20,10 @@
   "backfill_days",
   "campaign_prefix_separator",
   "section_approval",
-  "require_ringi"
+  "require_ringi",
+  "section_assets",
+  "asset_lead_source",
+  "asset_link_days"
  ],
  "fields": [
   {
@@ -100,6 +103,25 @@
    "fieldtype": "Check",
    "label": "Require a Ringi to Activate",
    "description": "Needs japan_workplace. A campaign becomes Active only with a decided ringi that references it"
+  },
+  {
+   "fieldname": "section_assets",
+   "fieldtype": "Section Break",
+   "label": "Assets"
+  },
+  {
+   "fieldname": "asset_lead_source",
+   "fieldtype": "Data",
+   "label": "Lead Source for Asset Requests",
+   "default": "Asset Download",
+   "description": "The lead source given to Frappe CRM leads made by asset requests. Created when missing"
+  },
+  {
+   "fieldname": "asset_link_days",
+   "fieldtype": "Int",
+   "label": "Download Link Valid For (Days)",
+   "default": "30",
+   "description": "Days a download link stays valid (30 when empty)"
   }
  ],
  "permissions": [

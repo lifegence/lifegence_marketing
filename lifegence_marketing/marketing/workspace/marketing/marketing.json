@@ -1,7 +1,7 @@
 {
  "app": "lifegence_marketing",
  "charts": [],
- "content": "[{\"id\":\"lmhead001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Marketing</b></span>\",\"col\":12}},{\"id\":\"lmshort004\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Campaign Performance\",\"col\":3}},{\"id\":\"lmshort000\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Marketing Campaign\",\"col\":3}},{\"id\":\"lmshort001\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Marketing Tracking Link\",\"col\":3}},{\"id\":\"lmshort002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Marketing Ad Account\",\"col\":3}},{\"id\":\"lmshort003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Marketing Import\",\"col\":3}},{\"id\":\"lmspace001\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"lmcard005\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"lmcard000\",\"type\":\"card\",\"data\":{\"card_name\":\"Campaigns\",\"col\":4}},{\"id\":\"lmcard001\",\"type\":\"card\",\"data\":{\"card_name\":\"Channels and Accounts\",\"col\":4}},{\"id\":\"lmcard002\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}},{\"id\":\"lmcard003\",\"type\":\"card\",\"data\":{\"card_name\":\"Ad Performance\",\"col\":4}},{\"id\":\"lmcard004\",\"type\":\"card\",\"data\":{\"card_name\":\"Leads\",\"col\":4}}]",
+ "content": "[{\"id\": \"lmhead001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Marketing</b></span>\", \"col\": 12}}, {\"id\": \"lmshort004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Campaign Performance\", \"col\": 3}}, {\"id\": \"lmshort000\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketing Campaign\", \"col\": 3}}, {\"id\": \"lmshort001\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketing Tracking Link\", \"col\": 3}}, {\"id\": \"lmshort002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketing Ad Account\", \"col\": 3}}, {\"id\": \"lmshort003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Marketing Import\", \"col\": 3}}, {\"id\": \"lmspace001\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"lmcard005\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"lmcard000\", \"type\": \"card\", \"data\": {\"card_name\": \"Campaigns\", \"col\": 4}}, {\"id\": \"lmcard001\", \"type\": \"card\", \"data\": {\"card_name\": \"Channels and Accounts\", \"col\": 4}}, {\"id\": \"lmcard002\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}, {\"id\": \"lmcard003\", \"type\": \"card\", \"data\": {\"card_name\": \"Ad Performance\", \"col\": 4}}, {\"id\": \"lmcard004\", \"type\": \"card\", \"data\": {\"card_name\": \"Leads\", \"col\": 4}}, {\"id\": \"assets\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Assets\", \"col\": 3}}, {\"id\": \"assetreque\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Asset Requests\", \"col\": 3}}]",
  "creation": "2026-11-26 12:00:00",
  "custom_blocks": [],
  "docstatus": 0,
@@ -264,7 +264,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-26 16:00:00",
+ "modified": "2026-12-09 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Marketing",
  "name": "Marketing",
@@ -305,6 +305,20 @@
   {
    "label": "Marketing Import",
    "link_to": "Marketing Import",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "Assets",
+   "link_to": "Marketing Asset",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "Asset Requests",
+   "link_to": "Marketing Asset Request",
    "type": "DocType",
    "doc_view": "List",
    "color": "Grey"

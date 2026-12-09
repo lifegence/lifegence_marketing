@@ -249,3 +249,59 @@ cost,費用,Marketing Import Profile Column
 conversions,コンバージョン,Marketing Import Profile Column
 conversion_value,コンバージョンの金額,Marketing Import Profile Column
 currency,通貨,Marketing Import Profile Column
+Marketing Asset,資料
+Marketing Asset Request,資料の申込
+Marketing Intake,資料申込の受付（Web サイト）
+Assets,資料
+Asset,資料
+Guide,ガイド
+White Paper,ホワイトペーパー
+Case Study,導入事例
+Seminar Material,セミナー資料
+Published,公開
+Shown on the website and can be requested,Web サイトに表示し、申込を受け付ける
+Sort Order,表示順
+Smaller comes first,小さいほど先に表示
+Length,分量
+"For example: 12 pages, 45 minutes",例：12 ページ、45 分
+Cover Image,表紙の画像
+Attach as a private file. It is sent only through a personal download link,非公開のファイルとして添付する。本人専用のダウンロードリンクでだけ渡す
+External URL,外部の URL
+Instead of a file: a video or page to open (for example a YouTube video),ファイルの代わりに開く動画やページ（YouTube など）
+Requests,申込数
+Downloads,ダウンロード数
+Slug,スラッグ
+Used in the website's URL. Filled from the title when empty,Web サイトの URL に使う。空なら題名から作る
+Requested,申込済み
+Downloaded,ダウンロード済み
+Lead Type,リードの種類
+New Lead,新しいリード
+A new lead was created by this request,この申込で新しいリードを作った
+Person,申込者
+Full Name,氏名
+Department,部署
+Job Title,役職
+Agreed to the Privacy Policy,個人情報の取り扱いに同意
+Wants News,案内メールを希望
+Where From,流入元
+First Download,初回のダウンロード
+Last Download,最後のダウンロード
+Token,トークン
+"Where the request came from, for example lifegence.com",申込を受けた場所（例：lifegence.com）
+Lead Source for Asset Requests,資料申込のリードの流入元
+Download Link Valid For (Days),ダウンロードリンクの有効日数
+Days a download link stays valid (30 when empty),ダウンロードリンクが使える日数（空なら 30 日）
+The lead source given to Frappe CRM leads made by asset requests. Created when missing,資料の申込で作る Frappe CRM のリードに付ける流入元。無ければ作る
+"A document or video offered on the website in return for contact details: a white paper, a guide, seminar material.",連絡先と引き換えに Web サイトで提供する資料や動画（ホワイトペーパー、ガイド、セミナー資料など）。
+"A person who asked for an asset, with a personal download link, where they came from and the lead it made.",資料を申し込んだ人。本人専用のダウンロードリンク、流入元、作ったリードを持つ。
+The external URL must start with http:// or https://,外部の URL は http:// か https:// で始めてください
+Attach a file or enter an external URL before publishing,公開する前に、ファイルを添付するか外部の URL を入れてください
+Not allowed to record asset requests,資料の申込を記録する権限がありません
+A valid email address is required,正しいメールアドレスを入れてください
+A name is required,氏名を入れてください
+Agreement to the privacy policy is required,個人情報の取り扱いへの同意が必要です
+No published asset was chosen,公開中の資料が選ばれていません
+Asset request: {0},資料請求：{0}
+Requested on the website: {0},Web サイトから申込：{0}
+This download link has expired. Please request the material again.,このダウンロードリンクは有効期限が切れています。お手数ですが、もう一度お申し込みください。
+Asset Requests,資料の申込
