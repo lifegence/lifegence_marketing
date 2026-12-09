@@ -16,8 +16,13 @@ HAS_CRM = "crm" in frappe.get_installed_apps()
 def ask(asset, email=None, **kw):
 	email = email or f"buyer-{frappe.generate_hash(length=8)}@example.com"
 	return assets.request_assets(
-		assets=[asset.slug], full_name="Taro Test", email=email, company="Example Inc.", privacy_consent=1,
-		source="example.com", **kw,
+		assets=[asset.slug],
+		full_name="Taro Test",
+		email=email,
+		company="Example Inc.",
+		privacy_consent=1,
+		source="example.com",
+		**kw,
 	)
 
 
@@ -56,7 +61,9 @@ class TestMarketingAssetRequest(IntegrationTestCase):
 
 	def test_consent_and_email_required(self):
 		with self.assertRaises(frappe.ValidationError):
-			assets.request_assets(assets=[self.asset.slug], full_name="A", email="buyer@example.com", privacy_consent=0)
+			assets.request_assets(
+				assets=[self.asset.slug], full_name="A", email="buyer@example.com", privacy_consent=0
+			)
 		with self.assertRaises(frappe.ValidationError):
 			ask(self.asset, email="not-an-email")
 
@@ -68,7 +75,9 @@ class TestMarketingAssetRequest(IntegrationTestCase):
 	def test_lead_once_per_email_and_utm(self):
 		if not HAS_CRM:
 			self.skipTest("Frappe CRM is not installed")
-		first = ask(self.asset, utm={"utm_source": "google", "utm_campaign": "launch"}, landing_page="/resources/")
+		first = ask(
+			self.asset, utm={"utm_source": "google", "utm_campaign": "launch"}, landing_page="/resources/"
+		)
 		self.assertTrue(first["new_lead"])
 		self.assertEqual(first["lead_doctype"], "CRM Lead")
 		lead = frappe.get_doc("CRM Lead", first["lead"])
@@ -87,7 +96,12 @@ class TestMarketingAssetRequest(IntegrationTestCase):
 		assets.download(req.token)
 		self.assertEqual(frappe.local.response["type"], "redirect")
 		self.assertEqual(frappe.local.response["location"], "https://example.com/guide")
-		row = frappe.db.get_value("Marketing Asset Request", req.name, ["download_count", "status", "first_downloaded"], as_dict=True)
+		row = frappe.db.get_value(
+			"Marketing Asset Request",
+			req.name,
+			["download_count", "status", "first_downloaded"],
+			as_dict=True,
+		)
 		self.assertEqual((row.download_count, row.status), (1, "Downloaded"))
 		self.assertTrue(row.first_downloaded)
 		self.assertEqual(frappe.db.get_value("Marketing Asset", self.asset.name, "download_count"), 1)
@@ -95,8 +109,16 @@ class TestMarketingAssetRequest(IntegrationTestCase):
 	def test_download_serves_private_file(self):
 		frappe.set_user("Administrator")
 		asset = make_asset(title="PDF", external_url=None, published=0)
-		f = frappe.get_doc({"doctype": "File", "file_name": "guide.txt", "is_private": 1, "content": b"guide text",
-		                    "attached_to_doctype": "Marketing Asset", "attached_to_name": asset.name}).insert()
+		f = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_name": "guide.txt",
+				"is_private": 1,
+				"content": b"guide text",
+				"attached_to_doctype": "Marketing Asset",
+				"attached_to_name": asset.name,
+			}
+		).insert()
 		asset.file = f.file_url
 		asset.published = 1
 		asset.save()

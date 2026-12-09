@@ -41,7 +41,17 @@ def get_public_assets():
 	rows = frappe.get_all(
 		"Marketing Asset",
 		filters={"published": 1},
-		fields=["name", "title", "slug", "category", "description", "cover_image", "pages_label", "external_url", "modified"],
+		fields=[
+			"name",
+			"title",
+			"slug",
+			"category",
+			"description",
+			"cover_image",
+			"pages_label",
+			"external_url",
+			"modified",
+		],
 		order_by="sort_order asc, modified desc",
 		ignore_permissions=True,
 	)
@@ -70,8 +80,20 @@ def check_caller():
 
 
 @frappe.whitelist(methods=["POST"])
-def request_assets(assets, full_name, email, company=None, phone=None, department=None, job_title=None,
-                   privacy_consent=0, newsletter_opt_in=0, source=None, landing_page=None, utm=None):
+def request_assets(
+	assets,
+	full_name,
+	email,
+	company=None,
+	phone=None,
+	department=None,
+	job_title=None,
+	privacy_consent=0,
+	newsletter_opt_in=0,
+	source=None,
+	landing_page=None,
+	utm=None,
+):
 	check_caller()
 	assets = frappe.parse_json(assets) if isinstance(assets, str) else (assets or [])
 	utm = (frappe.parse_json(utm) if isinstance(utm, str) else utm) or {}
@@ -114,8 +136,21 @@ def request_assets(assets, full_name, email, company=None, phone=None, departmen
 				**{f"utm_{k}": v for k, v in touch.items()},
 			}
 		).insert(ignore_permissions=True)
-		frappe.db.set_value("Marketing Asset", asset.name, "request_count", cint(asset.request_count) + 1, update_modified=False)
-		out.append({"asset": asset.name, "title": asset.title, "request": req.name, "download_url": download_url(req.token)})
+		frappe.db.set_value(
+			"Marketing Asset",
+			asset.name,
+			"request_count",
+			cint(asset.request_count) + 1,
+			update_modified=False,
+		)
+		out.append(
+			{
+				"asset": asset.name,
+				"title": asset.title,
+				"request": req.name,
+				"download_url": download_url(req.token),
+			}
+		)
 	return {"requests": out, "lead_doctype": lead_doctype, "lead": lead, "new_lead": bool(new_lead)}
 
 
@@ -139,7 +174,9 @@ def make_lead(person, assets, touch, landing_page):
 		frappe.flags.lm_attr = {"f": data, "l": data}
 	try:
 		if "crm" in installed and frappe.db.exists("DocType", "CRM Lead"):
-			existing = frappe.db.get_value("CRM Lead", {"email": person["email"]}, "name", order_by="creation desc")
+			existing = frappe.db.get_value(
+				"CRM Lead", {"email": person["email"]}, "name", order_by="creation desc"
+			)
 			if existing:
 				note(existing, titles)
 				return "CRM Lead", existing, 0
@@ -157,7 +194,9 @@ def make_lead(person, assets, touch, landing_page):
 			note(lead.name, titles)
 			return "CRM Lead", lead.name, 1
 		if "erpnext" in installed:
-			existing = frappe.db.get_value("Lead", {"email_id": person["email"]}, "name", order_by="creation desc")
+			existing = frappe.db.get_value(
+				"Lead", {"email_id": person["email"]}, "name", order_by="creation desc"
+			)
 			if existing:
 				return "Lead", existing, 0
 			lead = frappe.get_doc(
@@ -192,26 +231,43 @@ def note(lead, titles):
 @frappe.whitelist(allow_guest=True, methods=["GET"])
 def download(token=None):
 	token = (token or "").strip()
-	req = frappe.db.get_value(
-		"Marketing Asset Request", {"token": token}, ["name", "asset", "creation", "download_count", "first_downloaded"], as_dict=True
-	) if len(token) == 32 else None
+	req = (
+		frappe.db.get_value(
+			"Marketing Asset Request",
+			{"token": token},
+			["name", "asset", "creation", "download_count", "first_downloaded"],
+			as_dict=True,
+		)
+		if len(token) == 32
+		else None
+	)
 	if not req:
 		raise frappe.PageDoesNotExistError
 	days = asset_settings().link_days
 	if now_datetime() > add_days(req.creation, days):
-		frappe.throw(_("This download link has expired. Please request the material again."), frappe.PermissionError)
-	asset = frappe.db.get_value("Marketing Asset", req.asset, ["name", "file", "external_url", "download_count"], as_dict=True)
+		frappe.throw(
+			_("This download link has expired. Please request the material again."), frappe.PermissionError
+		)
+	asset = frappe.db.get_value(
+		"Marketing Asset", req.asset, ["name", "file", "external_url", "download_count"], as_dict=True
+	)
 	if not asset or not (asset.file or asset.external_url):
 		raise frappe.PageDoesNotExistError
 	now = now_datetime()
 	frappe.db.set_value(
 		"Marketing Asset Request",
 		req.name,
-		{"download_count": cint(req.download_count) + 1, "first_downloaded": req.first_downloaded or now,
-		 "last_downloaded": now, "status": "Downloaded"},
+		{
+			"download_count": cint(req.download_count) + 1,
+			"first_downloaded": req.first_downloaded or now,
+			"last_downloaded": now,
+			"status": "Downloaded",
+		},
 		update_modified=False,
 	)
-	frappe.db.set_value("Marketing Asset", asset.name, "download_count", cint(asset.download_count) + 1, update_modified=False)
+	frappe.db.set_value(
+		"Marketing Asset", asset.name, "download_count", cint(asset.download_count) + 1, update_modified=False
+	)
 	if not frappe.flags.in_test:
 		# Frappe rolls back GET requests; the count must be kept
 		frappe.db.commit()  # nosemgrep

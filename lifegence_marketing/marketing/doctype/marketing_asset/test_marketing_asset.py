@@ -9,8 +9,13 @@ IGNORE_TEST_RECORD_DEPENDENCIES = ["Marketing Campaign", "User"]
 
 def make_asset(**kw):
 	return frappe.get_doc(
-		{"doctype": "Marketing Asset", "title": "Getting Started Guide", "published": 1,
-		 "external_url": "https://example.com/guide", **kw}
+		{
+			"doctype": "Marketing Asset",
+			"title": "Getting Started Guide",
+			"published": 1,
+			"external_url": "https://example.com/guide",
+			**kw,
+		}
 	).insert()
 
 

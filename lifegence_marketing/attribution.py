@@ -89,7 +89,9 @@ def after_request(response, request):
 
 def current():
 	"""The visitor's lm_attr of the current request ({} outside a request or without the cookie)."""
-	if frappe.flags.get("lm_attr"):  # given by a caller, for example a website's server sending an asset request
+	if frappe.flags.get(
+		"lm_attr"
+	):  # given by a caller, for example a website's server sending an asset request
 		return frappe.flags.lm_attr
 	request = getattr(frappe.local, "request", None)
 	cookies = getattr(request, "cookies", None) or {}
